@@ -1,0 +1,31 @@
+{% extends "home/base.html" %}
+{% block title %}Estudiantes - Revista{% endblock %}
+{% block content %}
+<h1 class="mb-3">Estudiantes</h1>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Teléfonos</th>
+        <th>Cursos</th>
+        <th>Creación</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in estudiantes %}
+      <tr>
+        <td><a href="{% url 'home:estudiante_detail' e.pk %}">{{ e.nombre }}</a></td>
+        <td>{{ e.apellido }}</td>
+        <td>{{ e.num_telefonos }}</td>
+        <td>{{ e.num_cursos }}</td>
+        <td>{{ e.creacion|date:"Y-m-d" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-muted">Sin estudiantes registrados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

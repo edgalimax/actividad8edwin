@@ -1,0 +1,50 @@
+{% extends "home/base.html" %}
+{% block title %}Estudiante - {{ estudiante }}{% endblock %}
+{% block content %}
+<h1 class="mb-3">{{ estudiante.nombre }} {{ estudiante.apellido }}</h1>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Teléfonos</div>
+      <div class="card-body p-0">
+        <table class="table mb-0">
+          <thead><tr><th>Número</th><th>Tipo</th><th>Creación</th></tr></thead>
+          <tbody>
+          {% for t in estudiante.telefonos.all %}
+            <tr>
+              <td>{{ t.telefono }}</td>
+              <td>{{ t.get_tipo_display }}</td>
+              <td>{{ t.creacion|date:"Y-m-d" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="text-muted">Sin teléfonos.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Cursos</div>
+      <div class="card-body p-0">
+        <table class="table mb-0">
+          <thead><tr><th>Nombre</th><th>Creación</th></tr></thead>
+          <tbody>
+          {% for c in estudiante.cursos.all %}
+            <tr>
+              <td>{{ c.nombre }}</td>
+              <td>{{ c.creacion|date:"Y-m-d" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="2" class="text-muted">Sin cursos.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

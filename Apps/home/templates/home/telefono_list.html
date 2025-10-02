@@ -1,0 +1,22 @@
+{% extends "home/base.html" %}
+{% block title %}Teléfonos{% endblock %}
+{% block content %}
+<h1 class="mb-3">Teléfonos</h1>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr><th>Número</th><th>Tipo</th><th>Estudiante</th><th>Creación</th></tr>
+    </thead>
+    <tbody>
+      {% for t in telefonos %}
+      <tr>
+        <td>{{ t.telefono }}</td>
+        <td>{{ t.get_tipo_display }}</td>
+        <td>{% if t.estudiante %}{{ t.estudiante.nombre }} {{ t.estudiante.apellido }}{% else %}-{% endif %}</td>
+        <td>{{ t.creacion|date:"Y-m-d" }}</td>
+      </tr>
+      {% empty %}<tr><td colspan="4" class="text-muted">Sin teléfonos.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

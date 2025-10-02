@@ -1,0 +1,29 @@
+{% extends "home/base.html" %}
+{% block title %}Publicaciones - Revista{% endblock %}
+{% block content %}
+<h1 class="mb-3">Publicaciones</h1>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Autorizador</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in publicaciones %}
+      <tr>
+        <td><a href="{% url 'home:publicacion_detail' p.pk %}">{{ p.titulo }}</a></td>
+        <td>{{ p.autor.nombre }} {{ p.autor.apellido }}</td>
+        <td>{{ p.autorizador.nombre }} {{ p.autorizador.apellido }}</td>
+        <td>{{ p.fecha|date:"Y-m-d" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" class="text-muted">Sin publicaciones.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

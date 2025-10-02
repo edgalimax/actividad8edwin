@@ -1,0 +1,14 @@
+
+{% extends 'home/base.html' %}
+{% block content %}
+<h2>Agregar Nueva Publicación</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3"><label class="form-label">Título:</label>{{ form.titulo }}</div>
+  <div class="mb-3"><label class="form-label">Autor:</label>{{ form.autor }}</div>
+  <div class="mb-3"><label class="form-label">Autorizador:</label>{{ form.autorizador }}</div>
+  <div class="mb-3"><label class="form-label">Fecha:</label>{{ form.fecha }}</div>
+  <button class="btn btn-success">Guardar</button>
+  <a href="{% url 'lista_publicaciones' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

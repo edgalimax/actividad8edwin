@@ -1,0 +1,24 @@
+{% extends "home/base.html" %}
+
+{% block title %}Detalle de Publicación{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>{{ publicacion.titulo }}</h2>
+        <p>{{ publicacion.contenido }}</p>
+        <p><b>Autor:</b> {{ publicacion.autor }} | <b>Autorizador:</b> {{ publicacion.autorizador }}</p>
+
+        <h3 class="mt-4">Comentarios</h3>
+        <ul class="list-group">
+            {% for comentario in comentarios %}
+                <li class="list-group-item">
+                    <b>{{ comentario.estudiante }}</b>: {{ comentario.contenido }}
+                </li>
+            {% empty %}
+                <li class="list-group-item text-muted">No hay comentarios aún</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'nuevo_comentario' publicacion.id %}" class="btn btn-outline-primary mt-3">💬 Agregar Comentario</a>
+    </div>
+{% endblock %}

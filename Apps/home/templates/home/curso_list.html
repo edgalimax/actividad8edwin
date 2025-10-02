@@ -1,0 +1,27 @@
+{% extends "home/base.html" %}
+{% block title %}Cursos - Revista{% endblock %}
+{% block content %}
+<h1 class="mb-3">Cursos</h1>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th># Estudiantes</th>
+        <th>Creación</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in cursos %}
+      <tr>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.num_estudiantes }}</td>
+        <td>{{ c.creacion|date:"Y-m-d" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="text-muted">Sin cursos registrados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

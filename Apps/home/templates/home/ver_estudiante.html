@@ -1,0 +1,16 @@
+{% extends 'home/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Detalles del Estudiante</h2>
+    <table class="table table-bordered mt-3">
+        <tr><th>ID</th><td>{{ estudiante.id }}</td></tr>
+        <tr><th>Nombre</th><td>{{ estudiante.nombre }}</td></tr>
+        <tr><th>DPI</th><td>{{ estudiante.dpi }}</td></tr>
+        <tr><th>Correo</th><td>{{ estudiante.correo }}</td></tr>
+        <tr><th>Teléfono</th><td>{{ estudiante.telefono }}</td></tr>
+        <tr><th>Dirección</th><td>{{ estudiante.direccion }}</td></tr>
+    </table>
+    <a href="{% url 'listar_estudiantes' %}" class="btn btn-secondary">Regresar</a>
+</div>
+{% endblock %}
